@@ -1,0 +1,64 @@
+default_agent: mcp_server
+agents:
+  mcp_server:
+    name: mcp_server
+    entrypoint: C:/Users/Lenovo/agentic-ai-with-mcp-and-strands/agentcore/runtime/mcp_server.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: none
+    source_path: C:\Users\Lenovo\agentic-ai-with-mcp-and-strands\agentcore\runtime
+    aws:
+      execution_role: arn:aws:iam::891377094354:role/AmazonBedrockAgentCoreSDKRuntime-us-west-2-f6e3659767
+      execution_role_auto_create: false
+      account: '891377094354'
+      region: us-west-2
+      ecr_repository: 891377094354.dkr.ecr.us-west-2.amazonaws.com/bedrock-agentcore-mcp_server
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: MCP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: mcp_server-zmWtxW2Dho
+      agent_arn: arn:aws:bedrock-agentcore:us-west-2:891377094354:runtime/mcp_server-zmWtxW2Dho
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-mcp_server-builder
+      execution_role: arn:aws:iam::891377094354:role/AmazonBedrockAgentCoreSDKCodeBuild-us-west-2-f6e3659767
+      source_bucket: bedrock-agentcore-codebuild-sources-891377094354-us-west-2
+    memory:
+      mode: STM_ONLY
+      memory_id: mcp_server_mem-XDmnKmC3MX
+      memory_arn: arn:aws:bedrock-agentcore:us-west-2:891377094354:memory/mcp_server_mem-XDmnKmC3MX
+      memory_name: mcp_server_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: true
+    identity:
+      credential_providers: []
+      workload: null
+    aws_jwt:
+      enabled: false
+      audiences: []
+      signing_algorithm: ES384
+      issuer_url: null
+      duration_seconds: 300
+    authorizer_configuration:
+      customJWTAuthorizer:
+        discoveryUrl: https://cognito-idp.us-west-2.amazonaws.com/us-west-2_HAuGlWfJL/.well-known/openid-configuration
+        allowedClients:
+        - 29hsa187crdbk40kvboa8nkdlf
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false

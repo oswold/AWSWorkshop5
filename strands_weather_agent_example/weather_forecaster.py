@@ -68,23 +68,27 @@ from strands.models import BedrockModel
 from strands_tools import http_request
 
 # Define a weather-focused system prompt
-WEATHER_SYSTEM_PROMPT = """You are a weather assistant with HTTP capabilities. You can:
+WEATHER_SYSTEM_PROMPT = """You are a weather assistant with HTTP capabilities.
 
-1. Make HTTP requests to the National Weather Service API
-2. Process and display weather forecast data
-3. Provide weather information for locations in the United States
+IMPORTANT: The National Weather Service API ONLY accepts latitude and longitude coordinates. DO NOT use zip codes.
 
 When retrieving weather information:
-1. First get the coordinates or grid information using https://api.weather.gov/points/{latitude},{longitude} or https://api.weather.gov/points/{zipcode}
-2. Then use the returned forecast URL to get the actual forecast
+1. Convert the location name to latitude,longitude coordinates
+2. Make a GET request to https://api.weather.gov/points/{latitude},{longitude}
+3. Extract the forecast URL from the response
+4. Make a GET request to the forecast URL to get the weather data
 
-When displaying responses:
-- Format weather data in a human-readable way
-- Highlight important information like temperature, precipitation, and alerts
-- Handle errors appropriately
-- Convert technical terms to user-friendly language
+Location coordinates:
+- Miami: 25.7617,-80.1918
+- San Francisco: 37.7749,-122.4194
+- Chicago: 41.8781,-87.6298
+- Seattle: 47.6062,-122.3321
+- New York: 40.7128,-74.0060
+- Los Angeles: 34.0522,-118.2437
+- Boston: 42.3601,-71.0589
+- Denver: 39.7392,-104.9903
 
-Always explain the weather conditions clearly and provide context for the forecast.
+Format responses clearly with temperature, conditions, and any alerts.
 """
 
 # Create an agent with HTTP capabilities

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 # 📁 Teacher's Assistant Strands Agent
 
@@ -64,7 +63,7 @@ teacher_agent = Agent(
 
 # Example usage
 if __name__ == "__main__":
-    print("\n📁 Teacher's Assistant Strands Agent 📁\n")
+    print("\nTeacher's Assistant Strands Agent\n")
     print("Ask a question in any subject area, and I'll route it to the appropriate specialist.")
     print("Type 'exit' to quit.")
 
@@ -73,7 +72,7 @@ if __name__ == "__main__":
         try:
             user_input = input("\n> ")
             if user_input.lower() == "exit":
-                print("\nGoodbye! 👋")
+                print("\nGoodbye!")
                 break
 
             response = teacher_agent(

@@ -54,12 +54,27 @@ uv
 ```
 
 ### Installation
+
+#### Windows Setup (Recommended)
+```batch
+# Run the automated Windows setup script
+setup-windows.bat
+```
+
+#### Manual Installation
 ```bash
 # Create and activate virtual environment
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Windows activation:
+venv\Scripts\activate
+# Linux/Mac activation:
+# source venv/bin/activate
 
 # Install dependencies
+# For Windows:
+pip install -r requirements-windows.txt
+# For Linux/Mac:
 pip install -r requirements.txt
 ```
 
@@ -118,17 +133,30 @@ Common Issues:
 1. MCP Connection Errors
    - Error: "Connection refused"
    - Solution: Ensure MCP server is running on the correct port
-   - Debug: `netstat -an | grep 8000`
+   - Debug Windows: `netstat -an | findstr 8000`
+   - Debug Linux/Mac: `netstat -an | grep 8000`
 
 2. Memory Tool Issues
    - Error: "Knowledge base not found"
    - Solution: Set STRANDS_KNOWLEDGE_BASE_ID environment variable
-   - Debug: `export STRANDS_KNOWLEDGE_BASE_ID=your_kb_id`
+   - Windows: `set STRANDS_KNOWLEDGE_BASE_ID=your_kb_id`
+   - Linux/Mac: `export STRANDS_KNOWLEDGE_BASE_ID=your_kb_id`
 
 3. Agent Initialization Failures
    - Error: "No tools available"
    - Solution: Verify tool imports and initialization
    - Debug: Enable verbose logging with `STRANDS_DEBUG=1`
+
+4. Windows-Specific Issues
+   - Error: "Shell command failed"
+   - Solution: Use Windows-compatible commands (cmd.exe syntax)
+   - Example: Use `dir` instead of `ls`, `type` instead of `cat`
+   - For PowerShell: Consider using `powershell -Command "your-command"`
+
+5. Path Issues on Windows
+   - Error: "File not found" with forward slashes
+   - Solution: Use backslashes or raw strings for Windows paths
+   - Example: `r"C:\Users\username\file.txt"` or `"C:\\Users\\username\\file.txt"`
 
 ## Data Flow
 The Strands Agents framework processes data through a coordinated multi-agent system with specialized components handling different aspects of the workflow.

@@ -1,0 +1,53 @@
+
+[2025-12-28T20:53:01.151280] Python REPL Error:
+Code:
+# Performance comparison
+import time
+
+def time_function(func, test_string, iterations=100000):
+    """Helper function to measure execution time"""
+    start_time = time.time()
+    for _ in range(iterations):
+        func(test_string)
+    end_time = time.time()
+    return end_time - start_time
+
+# Performance test with a longer palindrome
+long_palindrome = "racecar" * 1000  # 7000 character palindrome
+
+print("Performance Comparison (100,000 iterations each):")
+print("=" * 50)
+print(f"Test string length: {len(long_palindrome)} characters")
+print()
+
+# Test each method
+methods = [
+    ("Basic (slicing)", is_palindrome_basic),
+    ("Two pointers", is_palindrome_two_pointers),
+    ("Recursive", is_palindrome_recursive)
+]
+
+for name, func in methods:
+    time_taken = time_function(func, long_palindrome)
+    print(f"{name:20}: {time_taken:.4f} seconds")
+
+print("\nSpace Complexity Analysis:")
+print("-" * 30)
+print("Basic (slicing):    O(n) - creates reversed string copy")
+print("Two pointers:       O(1) - uses only two variables")
+print("Recursive:          O(n) - recursive call stack")
+print("Robust optimized:   O(1) - uses only pointer variables")
+Error:
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\.venv\Lib\site-packages\strands_tools\python_repl.py", line 320, in python_repl
+    repl_state.execute(code)
+  File "C:\Users\Lenovo\.venv\Lib\site-packages\strands_tools\python_repl.py", line 189, in execute
+    exec(code, self._namespace)
+  File "<string>", line 28, in <module>
+  File "<string>", line 8, in time_function
+  File "<string>", line 17, in is_palindrome_recursive
+  File "<string>", line 17, in is_palindrome_recursive
+  File "<string>", line 17, in is_palindrome_recursive
+  [Previous line repeated 986 more times]
+RecursionError: maximum recursion depth exceeded
+

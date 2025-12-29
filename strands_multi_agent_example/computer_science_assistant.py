@@ -1,6 +1,26 @@
 from strands import Agent, tool
-from strands_tools import python_repl, shell, file_read, file_write, editor
+from strands_tools import python_repl, file_read, file_write, editor
 import json
+
+# Handle shell import for Windows compatibility
+try:
+    from strands_tools import windows_shell as shell
+except ImportError:
+    try:
+        from strands_tools import shell
+    except ImportError:
+        # If shell import fails on Windows, create a dummy shell tool
+        from strands import tool
+        
+        @tool
+        def shell(command: str) -> str:
+            """Execute shell commands (Windows compatibility fallback)"""
+            import subprocess
+            try:
+                result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=30)
+                return f"Exit code: {result.returncode}\nStdout: {result.stdout}\nStderr: {result.stderr}"
+            except Exception as e:
+                return f"Error executing command: {str(e)}"
 
 COMPUTER_SCIENCE_ASSISTANT_SYSTEM_PROMPT = """
 You are ComputerScienceExpert, a specialized assistant for computer science education and programming. Your capabilities include:

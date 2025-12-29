@@ -12,7 +12,8 @@ import os
 
 from strands import Agent
 from strands.models import BedrockModel
-from strands_tools import shell, editor, load_tool
+from strands_tools import editor, load_tool
+from windows_shell import windows_shell
 
 # Define an enhanced system prompt for our tool builder agent
 TOOL_BUILDER_SYSTEM_PROMPT = """You are an advanced agent that creates and uses custom Strands Agents tools.
@@ -100,7 +101,7 @@ Always extract your own code and write it to files without waiting for further i
 Always use the following tools when appropriate:
 - editor: For writing code to files and file editing operations
 - load_tool: For loading custom tools
-- shell: For running shell commands
+- windows_shell: For running shell commands on Windows
 
 You should detect user intents to create tools from natural language (like "create a tool that...", "build a tool for...", etc.) and handle the creation process automatically.
 """
@@ -113,7 +114,7 @@ bedrock_model = BedrockModel(
 agent = Agent(
     model=bedrock_model,
     system_prompt=TOOL_BUILDER_SYSTEM_PROMPT,
-    tools=[load_tool, shell, editor]
+    tools=[load_tool, editor, windows_shell]
 )
 
 

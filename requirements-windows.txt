@@ -1,0 +1,21 @@
+# Windows-specific requirements for agentic-ai-with-mcp-and-strands
+boto3
+duckduckgo_search
+mcp[cli]
+nova-act
+opensearch-py
+pandas
+retrying
+strands-agents 
+strands-agents-tools[mem0_memory]
+streamlit
+tavily-python
+tqdm
+uv
+strands-agents[litellm]
+ddgs
+
+# Windows-specific dependencies
+pywin32>=227  # Windows API access
+wmi>=1.5.1    # Windows Management Instrumentation
+psutil>=5.8.0 # Cross-platform system and process utilities (Windows compatible)

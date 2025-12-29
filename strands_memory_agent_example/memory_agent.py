@@ -96,11 +96,14 @@ else:
 memory_agent = Agent(
     model=bedrock_model,
     system_prompt=MEMORY_SYSTEM_PROMPT,
-    tools=[memory_tool, use_agent]
+    tools=[memory_tool, use_agent] if memory_tool else [use_agent]
 )
 
 # Setup
 def initialize_demo_memories(memory_agent) -> None:
+    if not memory_tool:
+        return
+    
     init_memories = (
         f"My name is {USER_ID}. "
         "I like to travel and stay in Airbnbs rather than hotels. "
@@ -110,7 +113,6 @@ def initialize_demo_memories(memory_agent) -> None:
     )
 
     if USE_AGENTCORE_MEMORY:
-        # Default: AgentCore Memory
         memory_agent.tool.agent_core_memory(
             action = "record",
             content = init_memories
